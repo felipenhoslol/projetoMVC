@@ -1,0 +1,15 @@
+# Ativa o motor de reescrita de URL
+RewriteEngine On
+
+# Define a base do projeto (se estiver em um subdiretório)
+# Se o projeto estiver na raiz (http://localhost/), comente a linha abaixo.
+# Se estiver em (http://localhost/projeto-mvc/), mantenha como está.
+RewriteBase /projeto-mvc/
+
+# Se a requisição NÃO for um arquivo existente
+RewriteCond %{REQUEST_FILENAME} !-f
+# Se a requisição NÃO for um diretório existente
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redireciona tudo para o index.php, passando a URL como um parâmetro 'url'
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
